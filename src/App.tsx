@@ -1,10 +1,17 @@
-import { Check, Mail, MapPin, Phone } from 'lucide-react';
+import { Check, Copy, Gift, Mail, MapPin, Phone } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { BookingModal, DemoBooking } from './components/BookingModal';
 import { Header } from './components/Header';
 import { LivePreviewBuilder } from './components/LivePreviewBuilder';
 import { ResilientImage } from './components/ResilientImage';
-import { CONTACT_INFO, Lang, MONTREAL_BUSINESSES, TRANSLATIONS } from './data/growthflow';
+import {
+  CONTACT_INFO,
+  Lang,
+  MONTREAL_BUSINESSES,
+  REFERRAL_CODE,
+  REFERRAL_DISCOUNT_PERCENT,
+  TRANSLATIONS,
+} from './data/growthflow';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en');
@@ -29,6 +36,7 @@ export default function App() {
   const [leadType, setLeadType] = useState('');
   const [leadLang, setLeadLang] = useState('Bilingual (English + French)');
   const [leadPkg, setLeadPkg] = useState('Booking & Automation Pro — $800');
+  const [leadReferral, setLeadReferral] = useState('');
   const [leadNotes, setLeadNotes] = useState('');
   const [setupError, setSetupError] = useState('');
   const [setupSubmitted, setSetupSubmitted] = useState(false);
@@ -37,9 +45,18 @@ export default function App() {
   const [submittedSummary, setSubmittedSummary] = useState<{ subject: string; body: string } | null>(
     null
   );
+  const [copiedReferral, setCopiedReferral] = useState(false);
 
   const t = TRANSLATIONS[lang];
   const activeBiz = MONTREAL_BUSINESSES[currentBizIndex] || MONTREAL_BUSINESSES[0];
+  const normalizedReferral = leadReferral.trim().toUpperCase();
+  const hasValidReferral = normalizedReferral === REFERRAL_CODE;
+  const hasUnrecognizedReferral = normalizedReferral.length > 0 && !hasValidReferral;
+  const basePrice = leadPkg.includes('$450') ? 450 : 800;
+  const discountedPrice = basePrice * (1 - REFERRAL_DISCOUNT_PERCENT / 100);
+  const formattedDiscountedPrice = Number.isInteger(discountedPrice)
+    ? `$${discountedPrice}`
+    : `$${discountedPrice.toFixed(2)}`;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -98,6 +115,10 @@ export default function App() {
     setSetupSubmitted(false);
     setIsSubmittingSetup(true);
 
+    const referralStatus = hasValidReferral
+      ? `${REFERRAL_CODE} (${REFERRAL_DISCOUNT_PERCENT}% off — ${formattedDiscountedPrice})`
+      : leadReferral.trim() || 'None';
+
     const subject = `New GrowthFlow Website Setup Request: ${leadBiz.trim()}`;
     const body = [
       `Business Name: ${leadBiz.trim()}`,
@@ -107,10 +128,12 @@ export default function App() {
       `Business Type: ${leadType.trim() || 'Not provided'}`,
       `Website Language: ${leadLang}`,
       `Selected Package: ${leadPkg}`,
+      `Referral Code: ${referralStatus}`,
       `Notes: ${leadNotes.trim() || 'None'}`,
     ].join('\n');
 
     setSubmittedSummary({ subject, body });
+    setCopiedReferral(false);
 
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
@@ -130,6 +153,7 @@ export default function App() {
           'Business Type': leadType.trim() || 'Not provided',
           'Website Language': leadLang,
           'Selected Package': leadPkg,
+          'Referral Code': referralStatus,
           Notes: leadNotes.trim() || 'None',
         }),
       });
@@ -495,6 +519,21 @@ export default function App() {
                 </button>
               </div>
             </div>
+
+            {/* Referral Program Note */}
+            <div className="max-w-[900px] mx-auto mt-7 bg-[#13151B] border border-[#F5C542]/30 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <span className="w-11 h-11 rounded-xl bg-[#F5C542]/12 border border-[#F5C542]/30 flex items-center justify-center text-[#F5C542] shrink-0">
+                <Gift className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="flex-1">
+                <h3 className="text-sm sm:text-base font-bold text-[#FDE68A]">
+                  {t.referralBannerTitle}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#9CA3AF] mt-1 leading-relaxed">
+                  {t.referralBannerDesc}
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -657,24 +696,57 @@ export default function App() {
                   </div>
                 </div>
 
-                <div>
-                  <label htmlFor="lead-pkg" className="block text-xs font-semibold text-[#9CA3AF] mb-1.5">
-                    {t.fPkg}
-                  </label>
-                  <select
-                    id="lead-pkg"
-                    value={leadPkg}
-                    onChange={(e) => setLeadPkg(e.target.value)}
-                    className="w-full bg-[#0B0C10] border border-white/15 text-[#F8FAFC] px-3.5 py-2.5 rounded-lg text-sm focus:outline-none focus:border-[#F5C542] cursor-pointer"
-                  >
-                    <option value="Booking & Automation Pro — $800">
-                      Booking &amp; Automation Pro — $800
-                    </option>
-                    <option value="Starter Business Site — $450">
-                      Starter Business Site — $450
-                    </option>
-                  </select>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="lead-pkg" className="block text-xs font-semibold text-[#9CA3AF] mb-1.5">
+                      {t.fPkg}
+                    </label>
+                    <select
+                      id="lead-pkg"
+                      value={leadPkg}
+                      onChange={(e) => setLeadPkg(e.target.value)}
+                      className="w-full bg-[#0B0C10] border border-white/15 text-[#F8FAFC] px-3.5 py-2.5 rounded-lg text-sm focus:outline-none focus:border-[#F5C542] cursor-pointer"
+                    >
+                      <option value="Booking & Automation Pro — $800">
+                        Booking &amp; Automation Pro — $800
+                      </option>
+                      <option value="Starter Business Site — $450">
+                        Starter Business Site — $450
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="lead-referral" className="block text-xs font-semibold text-[#9CA3AF] mb-1.5">
+                      {t.fReferral}
+                    </label>
+                    <input
+                      id="lead-referral"
+                      type="text"
+                      value={leadReferral}
+                      onChange={(e) => setLeadReferral(e.target.value)}
+                      placeholder={t.fReferralPlaceholder}
+                      className="w-full bg-[#0B0C10] border border-white/15 text-[#F8FAFC] px-3.5 py-2.5 rounded-lg text-sm font-mono-tabular uppercase focus:outline-none focus:border-[#F5C542]"
+                    />
+                  </div>
                 </div>
+
+                {hasValidReferral && (
+                  <p className="text-xs font-semibold text-[#6EE7B7] flex items-center gap-1.5">
+                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {t.fReferralApplied} —{' '}
+                      <span className="font-mono-tabular">
+                        {formattedDiscountedPrice}
+                      </span>{' '}
+                      ({lang === 'fr' ? `au lieu de $${basePrice}` : `instead of $${basePrice}`})
+                    </span>
+                  </p>
+                )}
+
+                {hasUnrecognizedReferral && (
+                  <p className="text-xs text-[#FDE68A]/85">{t.fReferralHint}</p>
+                )}
 
                 <div>
                   <label htmlFor="lead-notes" className="block text-xs font-semibold text-[#9CA3AF] mb-1.5">
@@ -701,9 +773,40 @@ export default function App() {
                 {setupSubmitted && (
                   <div
                     role="status"
-                    className="p-4 rounded-xl bg-[#10B981]/15 border border-[#10B981]/40 text-[#6EE7B7] text-sm font-semibold text-center space-y-3"
+                    className="p-4 sm:p-5 rounded-xl bg-[#10B981]/15 border border-[#10B981]/40 text-[#6EE7B7] text-sm font-semibold text-center space-y-4"
                   >
                     <p>{t.fSuccess}</p>
+
+                    {/* Shareable 5% Referral Code Reward */}
+                    <div className="bg-[#0B0C10]/85 border border-[#F5C542]/40 rounded-xl p-4 text-left space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FDE68A]">
+                          <Gift className="w-3.5 h-3.5 text-[#F5C542]" aria-hidden="true" />
+                          <span>{t.referralRewardLabel}</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(REFERRAL_CODE).catch(() => {});
+                            setCopiedReferral(true);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#191C24] border border-[#F5C542]/40 text-xs font-semibold text-[#FDE68A] hover:border-[#F5C542] transition-colors cursor-pointer"
+                        >
+                          {copiedReferral ? (
+                            <Check className="w-3 h-3 text-[#6EE7B7]" aria-hidden="true" />
+                          ) : (
+                            <Copy className="w-3 h-3" aria-hidden="true" />
+                          )}
+                          <span>{copiedReferral ? t.copiedCode : t.copyCode}</span>
+                        </button>
+                      </div>
+                      <div className="text-xl font-extrabold tracking-widest text-[#F5C542] font-mono-tabular">
+                        {REFERRAL_CODE}
+                      </div>
+                      <p className="text-xs font-normal text-[#9CA3AF] leading-relaxed">
+                        {t.referralRewardNote}
+                      </p>
+                    </div>
 
                     {submittedSummary && (
                       <div className="pt-2 border-t border-[#10B981]/25 space-y-2.5">

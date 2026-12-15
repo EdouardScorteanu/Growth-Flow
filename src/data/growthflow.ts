@@ -11,6 +11,9 @@ export const CONTACT_INFO = {
   emailHref: 'mailto:edouardscorteanu@gmail.com',
 } as const;
 
+export const REFERRAL_CODE = 'GROWTH5' as const;
+export const REFERRAL_DISCOUNT_PERCENT = 5 as const;
+
 export interface BusinessService {
   nameEn: string;
   nameFr: string;
@@ -298,6 +301,9 @@ export const TRANSLATIONS = {
     p2B3: 'Portfolio gallery of your previous work and instant booking confirmations',
     p2B4: 'Full hosting, priority care, and simple walkthrough to manage bookings',
     p2Btn: 'Select This Package',
+    referralBannerTitle: 'Referral Program — Save 5% on Any Setup',
+    referralBannerDesc:
+      'Have a referral code? Enter it below when requesting your setup to get 5% off. After submitting a request, you will also receive a 5% referral code to share with other business owners.',
     setupEyebrow: 'Start Your Setup',
     setupTitle: 'Tell us about your business. We handle the rest.',
     setupSub:
@@ -312,6 +318,10 @@ export const TRANSLATIONS = {
     optEn: 'English only',
     optFr: 'French only',
     fPkg: 'Selected Package',
+    fReferral: 'Referral Code (Optional — 5% Off)',
+    fReferralPlaceholder: 'Enter referral code',
+    fReferralApplied: '5% referral discount applied',
+    fReferralHint: 'Referral code not recognized — leave blank if you do not have one.',
     fNotes: 'What would you like on your website?',
     fSubmit: 'Request My Website Setup',
     fSubmitting: 'Sending your request...',
@@ -321,6 +331,11 @@ export const TRANSLATIONS = {
       'Tap below to send your details directly to us by email or text message:',
     fSendEmailApp: 'Send via Email',
     fSendSmsApp: 'Send via Text (SMS)',
+    referralRewardLabel: 'Your Shareable Referral Code (5% Off)',
+    referralRewardNote:
+      'Share this code with any other business owner so they get 5% off their GrowthFlow website setup.',
+    copyCode: 'Copy Code',
+    copiedCode: 'Copied!',
     contactDirectLabel: 'Or reach out directly',
     contactEmailLabel: 'Email',
     contactPhoneLabel: 'Phone',
@@ -419,6 +434,9 @@ export const TRANSLATIONS = {
     p2B3: 'Galerie de réalisations et confirmations instantanées par courriel/SMS',
     p2B4: 'Hébergement complet, support prioritaire et accompagnement simple',
     p2Btn: 'Choisir ce forfait',
+    referralBannerTitle: 'Programme de Parrainage — 5 % de rabais',
+    referralBannerDesc:
+      "Vous avez un code de parrainage ? Entrez-le dans le formulaire ci-dessous pour obtenir 5 % de rabais sur votre installation. Après votre demande, vous recevrez aussi un code de 5 % à partager avec d'autres commerçants.",
     setupEyebrow: 'Démarrer Votre Projet',
     setupTitle: "Parlez-nous de votre entreprise. On s'occupe du reste.",
     setupSub:
@@ -433,6 +451,10 @@ export const TRANSLATIONS = {
     optEn: 'Anglais seulement',
     optFr: 'Français seulement',
     fPkg: 'Forfait sélectionné',
+    fReferral: 'Code de parrainage (Optionnel — 5 % de rabais)',
+    fReferralPlaceholder: 'Entrez un code',
+    fReferralApplied: 'Rabais de parrainage de 5 % appliqué',
+    fReferralHint: "Code non reconnu — laissez ce champ vide si vous n'en avez pas.",
     fNotes: 'Que souhaitez-vous sur votre site ?',
     fSubmit: 'Demander ma maquette',
     fSubmitting: 'Envoi en cours...',
@@ -442,6 +464,11 @@ export const TRANSLATIONS = {
       'Appuyez ci-dessous pour nous envoyer vos détails directement par courriel ou texto :',
     fSendEmailApp: 'Envoyer par courriel',
     fSendSmsApp: 'Envoyer par texto (SMS)',
+    referralRewardLabel: 'Votre code de parrainage à partager (5 % de rabais)',
+    referralRewardNote:
+      'Partagez ce code avec tout autre commerçant pour lui offrir 5 % de rabais sur son site GrowthFlow.',
+    copyCode: 'Copier le code',
+    copiedCode: 'Copié !',
     contactDirectLabel: 'Ou contactez-nous directement',
     contactEmailLabel: 'Courriel',
     contactPhoneLabel: 'Téléphone',
