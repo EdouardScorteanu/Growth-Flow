@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">GrowthFlow | Websites & Automated Booking for Local Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #070709;
+      --bg-dark: #0d0e12;
+      --bg-card: #13151b;
+      --bg-card-elevated: #191c24;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-gold: rgba(245, 197, 66, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #9ca3af;
+      --gold-light: #fde68a;
+      --gold: #f5c542;
+      --gold-deep: #d97706;
+      --gold-gradient: linear-gradient(135deg, #fde68a 0%, #f5c542 45%, #d97706 100%);
+      --emerald: #10b981;
+      --purple-glow: rgba(139, 92, 246, 0.16);
+      --amber-glow: rgba(245, 158, 11, 0.18);
+      --cyan-glow: rgba(6, 182, 212, 0.14);
+      --radius: 16px;
+      --shadow-gold: 0 12px 36px rgba(245, 197, 66, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(7, 7, 9, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+      gap: 14px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #09090b;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.28), inset 0 0 10px rgba(245, 197, 66, 0.14);
+      flex-shrink: 0;
+    }
+
+    .logo span.gold-word {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a:not(.btn) {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--gold);
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-pill button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-pill button.active {
+      background: var(--gold-gradient);
+      color: #09090b;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.22s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #09090b;
+      box-shadow: 0 6px 22px rgba(245, 197, 66, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(245, 197, 66, 0.42);
+    }
+
+    .btn-dark {
+      background: var(--bg-card-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-dark:hover {
+      background: rgba(245, 197, 66, 0.1);
+      border-color: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 88px 0 78px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 15%, var(--amber-glow) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, var(--purple-glow) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, var(--cyan-glow) 0%, transparent 50%),
+        var(--bg-void);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.2vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 840px;
+      margin: 0 auto 22px;
+    }
+
+    .hero h1 .accent {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+      max-width: 660px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stats-strip {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stat-card {
+      background: rgba(19, 21, 27, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 16px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2px;
+    }
+
+    .stat-card span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Basics */
+    section {
+      padding: 82px 0;
+    }
+
+    .section-alt {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(245, 197, 66, 0.07) 0%, transparent 45%),
+        var(--bg-dark);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .feature-card:nth-child(1)::before { background: linear-gradient(90deg, #f5c542, #fb923c); }
+    .feature-card:nth-child(2)::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+    .feature-card:nth-child(3)::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
+    .feature-card:nth-child(4)::before { background: linear-gradient(90deg, #38bdf8, #f5c542); }
+
+    .step-num {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--gold);
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid var(--border-subtle);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Case Studies Gallery */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+
+    .case-card.active-case {
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-gold);
+      background: linear-gradient(180deg, #191815 0%, var(--bg-card) 100%);
+    }
+
+    .case-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b0c10;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .case-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .case-body {
+      padding: 24px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .case-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .case-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .impact-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .case-desc {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .case-services-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .case-service-list {
+      list-style: none;
+      margin-bottom: 22px;
+      flex-grow: 1;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .case-service-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+    }
+
+    .case-service-list li span:last-child {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Interactive Client Builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .builder-controls {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .controls-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .controls-header h3 {
+      font-size: 1.05rem;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .template-switcher {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tpl-btn {
+      text-align: left;
+      background: var(--bg-card-elevated);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-main);
+      padding: 10px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tpl-btn.active {
+      border-color: var(--gold);
+      background: rgba(245, 197, 66, 0.12);
+    }
+
+    .tpl-btn strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .tpl-btn small {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-dark {
+      width: 100%;
+      background: #0b0c10;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .input-dark:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Browser Mockup Frame */
+    .browser-frame {
+      background: #111319;
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .browser-bar {
+      background: #0a0b0e;
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #10b981; }
+
+    .url-bar {
+      background: #161922;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.07);
+      flex-grow: 1;
+      max-width: 380px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .client-site-body {
+      padding: 28px;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(245, 197, 66, 0.12) 0%, transparent 45%),
+        #12141c;
+    }
+
+    .client-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .client-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 22px;
+    }
+
+    .client-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .client-brand p {
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .client-tagline {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .client-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+    }
+
+    .client-info-grid a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .client-info-grid a:hover {
+      text-decoration: underline;
+    }
+
+    .client-services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .client-srv-card {
+      background: #181b25;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .client-srv-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .client-srv-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .srv-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .srv-price-row strong {
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .srv-price-row span {
+      color: var(--text-muted);
+    }
+
+    .demo-bookings-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+    }
+
+    .demo-bookings-box strong {
+      color: #6ee7b7;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .demo-booking-item {
+      padding: 6px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #1b1913 0%, var(--bg-card) 100%);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--gold-gradient);
+      color: #09090b;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .price-amount {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 12px 0 4px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .price-sub {
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 18px 0 28px;
+      flex-grow: 1;
+    }
+
+    .price-list li {
+      padding: 8px 0;
+      font-size: 0.92rem;
+      color: #d1d5db;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .price-list li::before {
+      content: "✦";
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Intake Form */
+    .intake-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .success-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Booking Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #14161e;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 16px;
+    }
+
+    .slot-btn {
+      background: #0b0c10;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slot-btn.selected {
+      background: var(--gold-gradient);
+      color: #09090b;
+      border-color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      background: #050507;
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 900px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="gfGold" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A"/>
+                <stop offset="50%" stop-color="#F5C542"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+            <path d="M13 3L5 14H12L11 21L19 10H12L13 3Z" fill="url(#gfGold)" stroke="url(#gfGold)" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M3 18C6 16 9 19 12 17" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Growth<span class="gold-word">Flow</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">What You Get</a>
+        <a href="#work" data-i18n="navWork">Client Work</a>
+        <a href="#preview" data-i18n="navPreview">Live Preview</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <div class="lang-pill" role="group" aria-label="Language switch">
+          <button type="button" id="btnEn" class="active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btnFr" onclick="setLang('fr')">FR</button>
+        </div>
+        <a href="#setup" class="btn btn-gold" data-i18n="navCta">Book a Call</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge" data-i18n="heroBadge">✦ Serving Montréal &amp; Local Businesses · Zero Tech Jargon</div>
+      <h1>
+        <span data-i18n="heroTitle1">Your business online,</span>
+        <span class="accent" data-i18n="heroTitle2">taking bookings while you work.</span>
+      </h1>
+      <p data-i18n="heroSub">
+        We design bold, bilingual websites with automated appointment scheduling, transparent service menus, Google Maps, and social links—built for restaurants, barbers, clinics, and local shops who want clients without wrestling with software.
+      </p>
+      <div class="hero-cta">
+        <a href="#setup" class="btn btn-gold" data-i18n="heroBtnPrimary">Schedule a Setup Call</a>
+        <a href="#preview" class="btn btn-dark" data-i18n="heroBtnSecondary">Try a Live Client Site</a>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <strong>48 hrs</strong>
+          <span data-i18n="stat1">Average launch turnaround</span>
+        </div>
+        <div class="stat-card">
+          <strong>24/7</strong>
+          <span data-i18n="stat2">Automated client booking</span>
+        </div>
+        <div class="stat-card">
+          <strong>EN / FR</strong>
+          <span data-i18n="stat3">Bilingual versions ready</span>
+        </div>
+        <div class="stat-card">
+          <strong>0</strong>
+          <span data-i18n="stat4">Tech experience required</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Build -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="featEyebrow">What We Build For You</span>
+        <h2 data-i18n="featTitle">Every detail your customers look for before they book.</h2>
+        <p data-i18n="featSub">
+          Most local businesses lose clients because their prices are hidden, their Instagram link goes nowhere, or booking requires three phone calls. We replace that friction with one sleek storefront.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="step-num">01.</div>
+          <h3 data-i18n="f1Title">Business Name, Photos &amp; Service Menu</h3>
+          <p data-i18n="f1Desc">We organize your real photography, service descriptions, durations, and clear prices so new visitors immediately understand what you offer.</p>
+        </div>
+        <div class="feature-card">
+          <div class="step-num">02.</div>
+          <h3 data-i18n="f2Title">One-Click Appointment Booking</h3>
+          <p data-i18n="f2Desc">A prominent Book an Appointment button lets customers pick a service, choose an open time slot, and receive instant confirmation without texting you at midnight.</p>
+        </div>
+        <div class="feature-card">
+          <div class="step-num">03.</div>
+          <h3 data-i18n="f3Title">Location, Google Maps &amp; Social Links</h3>
+          <p data-i18n="f3Desc">Customers get one-tap driving directions on Google Maps alongside direct links to your Instagram and TikTok galleries.</p>
+        </div>
+        <div class="feature-card">
+          <div class="step-num">04.</div>
+          <h3 data-i18n="f4Title">English &amp; French When Needed</h3>
+          <p data-i18n="f4Desc">Serve both English and French speakers effortlessly with properly translated copy, service menus, and booking confirmations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Montreal Client Examples -->
+  <section id="work" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="workEyebrow">Gallery of Previous Work</span>
+        <h2 data-i18n="workTitle">Real Montréal businesses outpacing their neighborhood.</h2>
+        <p data-i18n="workSub">
+          Click any Montréal business below to load its interactive storefront and test the live appointment booking flow yourself.
+        </p>
+      </div>
+
+      <div class="cases-grid" id="casesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Preview Builder -->
+  <section id="preview">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="prevEyebrow">Interactive Client Site Builder</span>
+        <h2 data-i18n="prevTitle">Test what your website and booking flow will look like.</h2>
+        <p data-i18n="prevSub">
+          Switch between real Montréal business templates or type your own business name, address, and social handles below. Everything updates live—including the Book an Appointment flow.
+        </p>
+      </div>
+
+      <div class="builder-layout">
+        <!-- Controls -->
+        <div class="builder-controls">
+          <div class="controls-header">
+            <h3 data-i18n="ctrlTitle">Customize This Preview</h3>
+            <button type="button" class="reset-btn" onclick="resetCurrentTemplate()" data-i18n="ctrlReset">Reset Template</button>
+          </div>
+
+          <div class="field-group">
+            <label data-i18n="ctrlLoadLabel">Load a Real Montréal Template</label>
+            <div class="template-switcher" id="templateSwitcher"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="inpBizName" data-i18n="ctrlName">Business Name</label>
+            <input type="text" id="inpBizName" class="input-dark" />
+          </div>
+
+          <div class="field-group">
+            <label for="inpAddress" data-i18n="ctrlAddr">Street Address (for Google Maps)</label>
+            <input type="text" id="inpAddress" class="input-dark" />
+          </div>
+
+          <div class="field-group">
+            <label for="inpPhone" data-i18n="ctrlPhone">Phone Number</label>
+            <input type="text" id="inpPhone" class="input-dark" />
+          </div>
+
+          <div class="field-group">
+            <label for="inpIg" data-i18n="ctrlIg">Instagram Handle</label>
+            <input type="text" id="inpIg" class="input-dark" />
+          </div>
+
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="inpTk" data-i18n="ctrlTk">TikTok Handle</label>
+            <input type="text" id="inpTk" class="input-dark" />
+          </div>
+        </div>
+
+        <!-- Live Mockup -->
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url-bar" id="mockUrl">havenbarbershop.growthflow.co</div>
+            <span style="font-size:0.75rem; color:var(--gold); font-weight:700;" data-i18n="liveBadge">● LIVE PREVIEW</span>
+          </div>
+
+          <div class="client-site-body">
+            <img id="mockBannerImg" class="client-banner" src="images/haven.jpg" alt="Haven Barbershop interior" />
+
+            <div class="client-topbar">
+              <div class="client-brand">
+                <h3 id="mockBizName">Haven Barbershop</h3>
+                <p id="mockCategory">Barbershop &amp; Men's Grooming · Montréal, QC</p>
+              </div>
+              <button type="button" class="btn btn-gold" onclick="openBookingModal(0)" data-i18n="mockBookBtn">Book an Appointment</button>
+            </div>
+
+            <p class="client-tagline" id="mockTagline"></p>
+
+            <div class="client-info-grid">
+              <div>
+                <strong style="color:#fff; display:block; margin-bottom:3px;" data-i18n="mockLocLabel">Location &amp; Hours</strong>
+                <div id="mockAddress" style="color:var(--text-muted);"></div>
+                <div id="mockPhoneHours" style="color:var(--text-muted); margin-top:2px;"></div>
+                <a id="mockMapLink" href="#" target="_blank" rel="noopener" data-i18n="mockMapCta">Open in Google Maps →</a>
+              </div>
+              <div>
+                <strong style="color:#fff; display:block; margin-bottom:3px;" data-i18n="mockSocialLabel">Social &amp; Direct</strong>
+                <div style="color:var(--text-muted);">Instagram: <a id="mockIgLink" href="#" target="_blank" rel="noopener"></a></div>
+                <div style="color:var(--text-muted); margin-top:2px;">TikTok: <a id="mockTkLink" href="#" target="_blank" rel="noopener"></a></div>
+              </div>
+            </div>
+
+            <h4 style="margin-bottom:12px; color:var(--gold-light);" data-i18n="mockSrvHeading">Services &amp; Pricing</h4>
+            <div class="client-services-grid" id="mockServicesGrid"></div>
+
+            <div class="demo-bookings-box">
+              <strong id="demoBookingCounter">Confirmed Demo Bookings (0)</strong>
+              <div id="demoBookingsList" style="color:var(--text-muted);" data-i18n="mockNoBookings">
+                No test appointments booked yet. Click "Book an Appointment" above to try it.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="priceEyebrow">Agency Pricing</span>
+        <h2 data-i18n="priceTitle">Simple, transparent pricing for business owners.</h2>
+        <p data-i18n="priceSub">
+          Every plan includes both French and English versions as standard, plus monthly hosting and care so you never have to touch a setting.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3 data-i18n="p1Title">Starter Business Site</h3>
+          <div class="price-amount">$450</div>
+          <div class="price-sub" data-i18n="p1Sub">One-time setup · + $25/month care &amp; hosting</div>
+          <p style="color:var(--text-muted); font-size:0.92rem;" data-i18n="p1Desc">
+            A complete bilingual website in French and English to look credible online and turn local visitors into customers.
+          </p>
+          <ul class="price-list">
+            <li data-i18n="p1B1">Bilingual French &amp; English website versions included as standard</li>
+            <li data-i18n="p1B2">Custom site with business name, photos, services, prices, and hours</li>
+            <li data-i18n="p1B3">Street address with direct links to Google Maps, Instagram, and TikTok</li>
+            <li data-i18n="p1B4">Mobile-ready layout plus monthly hosting, updates, and care</li>
+          </ul>
+          <a href="#setup" class="btn btn-dark" onclick="choosePackage('Starter Business Site — $450')" data-i18n="p1Btn">Select This Package</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="popular-tag" data-i18n="p2Badge">★ Most Popular</div>
+          <h3 data-i18n="p2Title">Booking &amp; Automation Pro</h3>
+          <div class="price-amount">$800</div>
+          <div class="price-sub" data-i18n="p2Sub">One-time setup · + $50/month care &amp; hosting</div>
+          <p style="color:var(--text-muted); font-size:0.92rem;" data-i18n="p2Desc">
+            Full bilingual website plus automated online appointment scheduling so you stop losing clients to phone tag.
+          </p>
+          <ul class="price-list">
+            <li data-i18n="p2B1">Everything in Starter (including full French &amp; English bilingual versions)</li>
+            <li data-i18n="p2B2">Automated appointment booking button with live time-slot calendar</li>
+            <li data-i18n="p2B3">Portfolio gallery of your previous work and instant booking confirmations</li>
+            <li data-i18n="p2B4">Full hosting, priority care, and simple walkthrough to manage bookings</li>
+          </ul>
+          <a href="#setup" class="btn btn-gold" onclick="choosePackage('Booking & Automation Pro — $800')" data-i18n="p2Btn">Select This Package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Start Your Setup -->
+  <section id="setup">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="setupEyebrow">Start Your Setup</span>
+        <h2 data-i18n="setupTitle">Tell us about your business. We handle the rest.</h2>
+        <p data-i18n="setupSub">
+          Leave your details below and we will prepare a custom mockup and walkthrough call—no technical knowledge required on your part.
+        </p>
+      </div>
+
+      <div class="intake-box">
+        <form id="setupForm">
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="leadBiz" data-i18n="fBiz">Business Name</label>
+              <input type="text" id="leadBiz" class="input-dark" placeholder="Ex: Salon Étoile Montréal" required />
+            </div>
+            <div class="field-group">
+              <label for="leadName" data-i18n="fName">Your Name</label>
+              <input type="text" id="leadName" class="input-dark" placeholder="Marc Tremblay" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="leadEmail" data-i18n="fEmail">Email Address</label>
+              <input type="email" id="leadEmail" class="input-dark" placeholder="marc@business.ca" required />
+            </div>
+            <div class="field-group">
+              <label for="leadPhone" data-i18n="fPhone">Phone Number</label>
+              <input type="tel" id="leadPhone" class="input-dark" placeholder="(514) 555-0192" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="leadType" data-i18n="fType">Business Type</label>
+              <input type="text" id="leadType" class="input-dark" placeholder="Barber, Restaurant, Clinic..." required />
+            </div>
+            <div class="field-group">
+              <label for="leadLang" data-i18n="fLang">Website Language Needed</label>
+              <select id="leadLang" class="input-dark">
+                <option value="Bilingual (English + French)" data-i18n="optBi">Bilingual (English + French)</option>
+                <option value="English only" data-i18n="optEn">English only</option>
+                <option value="French only" data-i18n="optFr">French only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="leadPkg" data-i18n="fPkg">Selected Package</label>
+            <select id="leadPkg" class="input-dark">
+              <option value="Booking & Automation Pro — $800">Booking &amp; Automation Pro — $800</option>
+              <option value="Starter Business Site — $450">Starter Business Site — $450</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="leadNotes" data-i18n="fNotes">What would you like on your website?</label>
+            <textarea id="leadNotes" rows="3" class="input-dark" placeholder="Services, online table or chair bookings, menu, Instagram link..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%; padding:14px;" data-i18n="fSubmit">Request My Website Setup</button>
+
+          <div id="setupSuccess" class="success-banner" data-i18n="fSuccess">
+            ✦ Request received! We'll send your custom GrowthFlow mockup within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <a href="#" class="logo" style="margin-bottom:8px;">
+          <span class="logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M13 3L5 14H12L11 21L19 10H12L13 3Z" fill="#F5C542"/>
+            </svg>
+          </span>
+          <span>Growth<span class="gold-word">Flow</span></span>
+        </a>
+        <p style="color:var(--text-muted); font-size:0.86rem;" data-i18n="footerTag">
+          Websites &amp; automated online booking built for local business owners.
+        </p>
+        <p style="color:#6b7280; font-size:0.8rem; margin-top:4px;">
+          hello@growthflow.co · © <span id="yr"></span> GrowthFlow. All rights reserved.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#features" data-i18n="navFeatures">What You Get</a>
+        <a href="#work" data-i18n="navWork">Client Work</a>
+        <a href="#preview" data-i18n="navPreview">Live Preview</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Demo Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="color:var(--gold-light);" data-i18n="modalTitle">Book a Demo Appointment</h3>
+        <button type="button" class="close-modal" onclick="closeBookingModal()">×</button>
+      </div>
+      <div class="field-group">
+        <label for="modalService" data-i18n="modalSrvLabel">Select Service</label>
+        <select id="modalService" class="input-dark"></select>
+      </div>
+      <div class="field-group">
+        <label for="modalDate" data-i18n="modalDateLabel">Preferred Date</label>
+        <input type="date" id="modalDate" class="input-dark" />
+      </div>
+      <div class="field-group">
+        <label data-i18n="modalSlotLabel">Available Time Slot</label>
+        <div class="slot-grid" id="slotGrid">
+          <button type="button" class="slot-btn selected" onclick="pickSlot(this)">10:00 AM</button>
+          <button type="button" class="slot-btn" onclick="pickSlot(this)">11:30 AM</button>
+          <button type="button" class="slot-btn" onclick="pickSlot(this)">1:30 PM</button>
+          <button type="button" class="slot-btn" onclick="pickSlot(this)">3:00 PM</button>
+          <button type="button" class="slot-btn" onclick="pickSlot(this)">4:30 PM</button>
+          <button type="button" class="slot-btn" onclick="pickSlot(this)">6:00 PM</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="modalClientName" data-i18n="modalClientLabel">Your Name</label>
+        <input type="text" id="modalClientName" class="input-dark" placeholder="Alex Martin" />
+      </div>
+      <button type="button" class="btn btn-gold" style="width:100%;" onclick="confirmDemoBooking()" data-i18n="modalConfirm">Confirm Instant Booking</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Real Montréal Businesses
+    const realMontrealBusinesses = [
+      {
+        id: 'haven',
+        name: 'Haven Barbershop',
+        image: 'images/haven.jpg',
+        imgAltEn: 'Haven Barbershop interior in Montréal with wood styling stations and warm gold lighting',
+        imgAltFr: 'Intérieur de Haven Barbershop à Montréal avec postes de coiffage en bois et éclairage doré',
+        categoryEn: "Barbershop & Men's Grooming · Montréal, QC",
+        categoryFr: "Barbier & Soins pour Hommes · Montréal, QC",
+        metricEn: '+68% Online Bookings in 90 Days',
+        metricFr: '+68 % de réservations en ligne en 90 jours',
+        summaryEn: 'Replaced phone-only walk-in check-ins and DMs with a single bilingual chair-booking storefront on Rue Saint-Jacques.',
+        summaryFr: 'A remplacé les appels manqués et les DM par une vitrine bilingue de réservation de chaise sur la rue Saint-Jacques.',
+        taglineEn: 'Tailored scissor & fade cuts, hot towel shaves, and 24/7 chair booking in Montréal.',
+        taglineFr: 'Coupes aux ciseaux et dégradés, rasage à la serviette chaude et réservation 24/7 à Montréal.',
+        address: '3289 Rue Saint-Jacques, Montréal, QC H4C 1G8',
+        phone: '(514) 846-6636',
+        hoursEn: 'Tue–Fri · 10:00 AM – 7:00 PM · Sat · 10:00 AM – 5:00 PM',
+        hoursFr: 'Mar–Ven · 10h00 – 19h00 · Sam · 10h00 – 17h00',
+        ig: '@havenbarbershop',
+        tk: '@havenbarbershop',
+        services: [
+          { nameEn: 'Signature Haircut & Wash', nameFr: 'Coupe Signature & Shampoing', descEn: 'Precision scissor & clipper cut with styling finish.', descFr: 'Coupe précise aux ciseaux et tondeuse avec coiffage.', price: '$45', dur: '45 min' },
+          { nameEn: 'Haircut & Hot Towel Beard', nameFr: 'Coupe & Barbe Serviette Chaude', descEn: 'Full cut paired with straight-razor beard sculpting.', descFr: 'Coupe complète et taille de barbe au rasoir droit.', price: '$65', dur: '60 min' },
+          { nameEn: 'Traditional Straight Razor Shave', nameFr: 'Rasage Traditionnel au Rasoir', descEn: 'Eucalyptus steam towels and soothing balm finish.', descFr: 'Serviettes chaudes à l’eucalyptus et baume apaisant.', price: '$40', dur: '35 min' }
+        ]
+      },
+      {
+        id: 'olive',
+        name: 'Olive et Gourmando',
+        image: 'images/olive.jpg',
+        imgAltEn: 'Olive et Gourmando bakery counter in Old Montréal with fresh croissants and sourdough loaves',
+        imgAltFr: 'Comptoir d’Olive et Gourmando dans le Vieux-Montréal avec croissants et pains au levain',
+        categoryEn: 'Artisanal Bakery & Café · Old Montréal, QC',
+        categoryFr: 'Boulangerie & Café Artisanal · Vieux-Montréal, QC',
+        metricEn: '12 hrs/wk Saved on Catering & Group Orders',
+        metricFr: '12 h/sem économisées sur les commandes traiteur',
+        summaryEn: 'Streamlined office brunch boxes, pastry platters, and group pickup slots into instant scheduled orders.',
+        summaryFr: 'A centralisé les boîtes brunch, plateaux de viennoiseries et créneaux de cueillette en ligne.',
+        taglineEn: 'Iconic Old Montréal artisanal breads, paninis, pastries, and scheduled group catering boxes.',
+        taglineFr: 'Pains artisanaux, paninis, viennoiseries et boîtes traiteur emblématiques du Vieux-Montréal.',
+        address: '351 Rue St-Paul Ouest, Montréal, QC H2Y 2A7',
+        phone: '(514) 350-1083',
+        hoursEn: 'Mon–Fri · 8:00 AM – 4:00 PM · Sat–Sun · 8:00 AM – 5:00 PM',
+        hoursFr: 'Lun–Ven · 8h00 – 16h00 · Sam–Dim · 8h00 – 17h00',
+        ig: '@oliveetgourmando',
+        tk: '@oliveetgourmando',
+        services: [
+          { nameEn: 'Morning Pastry & Viennoiserie Box', nameFr: 'Boîte Viennoiseries du Matin', descEn: 'Assorted croissants, brioches, and muffins for 8 guests.', descFr: 'Assortiment de croissants, brioches et muffins pour 8 personnes.', price: '$52', dur: 'Pickup slot' },
+          { nameEn: 'Signature Panini Lunch Platter', nameFr: 'Plateau Lunch Paninis Signature', descEn: 'Selection of house paninis and seasonal salads for 10.', descFr: 'Sélection de paninis maison et salades de saison pour 10.', price: '$145', dur: 'Pickup slot' },
+          { nameEn: 'Whole Artisanal Cake Reservation', nameFr: 'Réservation Gâteau Artisanal Entier', descEn: 'Custom weekend dessert pickup scheduled in advance.', descFr: 'Réservation de gâteau maison pour cueillette fin de semaine.', price: '$65', dur: '24h notice' }
+        ]
+      },
+      {
+        id: 'kine',
+        name: 'Kinatex Sports Physio Downtown',
+        image: 'images/kine.jpg',
+        imgAltEn: 'Kinatex Sports Physio Downtown clinic in Montréal with treatment tables and rehab equipment',
+        imgAltFr: 'Clinique Kinatex Sports Physio Centre-Ville à Montréal avec tables de traitement et équipement',
+        categoryEn: 'Physiotherapy & Osteopathy · Montréal, QC',
+        categoryFr: 'Physiothérapie & Ostéopathie · Montréal, QC',
+        metricEn: '41% Fewer No-Shows With Auto-Confirmations',
+        metricFr: '41 % moins d’absences grâce aux confirmations auto',
+        summaryEn: 'Gave bilingual Montréal patients transparent session rates, Google Maps directions, and 24/7 appointment booking.',
+        summaryFr: 'A offert aux patients montréalais bilingues des tarifs clairs, l’itinéraire Google Maps et la prise de RDV 24/7.',
+        taglineEn: 'Multidisciplinary sports physiotherapy, osteopathy, and massage therapy with instant online scheduling.',
+        taglineFr: 'Physiothérapie sportive, ostéopathie et massothérapie avec prise de rendez-vous instantanée.',
+        address: '1538 Sherbrooke St W Ste 600, Montréal, QC H3G 1L5',
+        phone: '(514) 939-1416',
+        hoursEn: 'Mon–Tue, Thu · 8:00 AM – 8:00 PM · Wed · 8:00 AM – 6:30 PM · Fri · 8:00 AM – 5:00 PM',
+        hoursFr: 'Lun–Mar, Jeu · 8h00 – 20h00 · Mer · 8h00 – 18h30 · Ven · 8h00 – 17h00',
+        ig: '@kinatexsportsphysio',
+        tk: '@kinatexsportsphysio',
+        services: [
+          { nameEn: 'Initial Physiotherapy Evaluation', nameFr: 'Évaluation Initiale en Physiothérapie', descEn: 'Comprehensive biomechanical assessment & recovery plan.', descFr: 'Bilan biomécanique complet et plan de réadaptation.', price: '$130', dur: '60 min' },
+          { nameEn: 'Follow-Up Physiotherapy Treatment', nameFr: 'Suivi en Physiothérapie', descEn: 'Targeted manual therapy and guided rehabilitation.', descFr: 'Thérapie manuelle ciblée et rééducation guidée.', price: '$105', dur: '45 min' },
+          { nameEn: 'Sports Massage Therapy (60 min)', nameFr: 'Massothérapie Sportive (60 min)', descEn: 'Deep tissue recovery session with insurance receipt.', descFr: 'Séance de récupération musculaire avec reçu d’assurance.', price: '$115', dur: '60 min' }
+        ]
+      }
+    ];
+
+    const i18n = {
+      en: {
+        pageTitle: "GrowthFlow | Websites & Automated Booking for Local Businesses",
+        navFeatures: "What You Get",
+        navWork: "Client Work",
+        navPreview: "Live Preview",
+        navPricing: "Pricing",
+        navCta: "Book a Call",
+        heroBadge: "✦ Serving Montréal & Local Businesses · Zero Tech Jargon",
+        heroTitle1: "Your business online,",
+        heroTitle2: "taking bookings while you work.",
+        heroSub: "We design bold, bilingual websites with automated appointment scheduling, transparent service menus, Google Maps, and social links—built for restaurants, barbers, clinics, and local shops who want clients without wrestling with software.",
+        heroBtnPrimary: "Schedule a Setup Call",
+        heroBtnSecondary: "Try a Live Client Site",
+        stat1: "Average launch turnaround",
+        stat2: "Automated client booking",
+        stat3: "Bilingual versions ready",
+        stat4: "Tech experience required",
+        featEyebrow: "What We Build For You",
+        featTitle: "Every detail your customers look for before they book.",
+        featSub: "Most local businesses lose clients because their prices are hidden, their Instagram link goes nowhere, or booking requires three phone calls. We replace that friction with one sleek storefront.",
+        f1Title: "Business Name, Photos & Service Menu",
+        f1Desc: "We organize your real photography, service descriptions, durations, and clear prices so new visitors immediately understand what you offer.",
+        f2Title: "One-Click Appointment Booking",
+        f2Desc: "A prominent Book an Appointment button lets customers pick a service, choose an open time slot, and receive instant confirmation without texting you at midnight.",
+        f3Title: "Location, Google Maps & Social Links",
+        f3Desc: "Customers get one-tap driving directions on Google Maps alongside direct links to your Instagram and TikTok galleries.",
+        f4Title: "English & French When Needed",
+        f4Desc: "Serve both English and French speakers effortlessly with properly translated copy, service menus, and booking confirmations.",
+        workEyebrow: "Gallery of Previous Work",
+        workTitle: "Real Montréal businesses outpacing their neighborhood.",
+        workSub: "Click any Montréal business below to load its interactive storefront and test the live appointment booking flow yourself.",
+        servicesConfigured: "Services configured",
+        currentlyPreviewed: "✓ Currently Previewed",
+        previewLiveBtn: "Preview Live Site",
+        prevEyebrow: "Interactive Client Site Builder",
+        prevTitle: "Test what your website and booking flow will look like.",
+        prevSub: "Switch between real Montréal business templates or type your own business name, address, and social handles below. Everything updates live—including the Book an Appointment flow.",
+        ctrlTitle: "Customize This Preview",
+        ctrlReset: "Reset Template",
+        ctrlLoadLabel: "Load a Real Montréal Template",
+        ctrlName: "Business Name",
+        ctrlAddr: "Street Address (for Google Maps)",
+        ctrlPhone: "Phone Number",
+        ctrlIg: "Instagram Handle",
+        ctrlTk: "TikTok Handle",
+        liveBadge: "● LIVE PREVIEW",
+        mockBookBtn: "Book an Appointment",
+        mockLocLabel: "Location & Hours",
+        mockMapCta: "Open in Google Maps →",
+        mockSocialLabel: "Social & Direct",
+        mockSrvHeading: "Services & Pricing",
+        mockNoBookings: "No test appointments booked yet. Click \"Book an Appointment\" above to try it.",
+        priceEyebrow: "Agency Pricing",
+        priceTitle: "Simple, transparent pricing for business owners.",
+        priceSub: "Every plan includes both French and English versions as standard, plus monthly hosting and care so you never have to touch a setting.",
+        p1Title: "Starter Business Site",
+        p1Sub: "One-time setup · + $25/month care & hosting",
+        p1Desc: "A complete bilingual website in French and English to look credible online and turn local visitors into customers.",
+        p1B1: "Bilingual French & English website versions included as standard",
+        p1B2: "Custom site with business name, photos, services, prices, and hours",
+        p1B3: "Street address with direct links to Google Maps, Instagram, and TikTok",
+        p1B4: "Mobile-ready layout plus monthly hosting, updates, and care",
+        p1Btn: "Select This Package",
+        p2Badge: "★ Most Popular",
+        p2Title: "Booking & Automation Pro",
+        p2Sub: "One-time setup · + $50/month care & hosting",
+        p2Desc: "Full bilingual website plus automated online appointment scheduling so you stop losing clients to phone tag.",
+        p2B1: "Everything in Starter (including full French & English bilingual versions)",
+        p2B2: "Automated appointment booking button with live time-slot calendar",
+        p2B3: "Portfolio gallery of your previous work and instant booking confirmations",
+        p2B4: "Full hosting, priority care, and simple walkthrough to manage bookings",
+        p2Btn: "Select This Package",
+        setupEyebrow: "Start Your Setup",
+        setupTitle: "Tell us about your business. We handle the rest.",
+        setupSub: "Leave your details below and we will prepare a custom mockup and walkthrough call—no technical knowledge required on your part.",
+        fBiz: "Business Name",
+        fName: "Your Name",
+        fEmail: "Email Address",
+        fPhone: "Phone Number",
+        fType: "Business Type",
+        fLang: "Website Language Needed",
+        optBi: "Bilingual (English + French)",
+        optEn: "English only",
+        optFr: "French only",
+        fPkg: "Selected Package",
+        fNotes: "What would you like on your website?",
+        fSubmit: "Request My Website Setup",
+        fSuccess: "✦ Request received! We'll send your custom GrowthFlow mockup within 24 hours.",
+        footerTag: "Websites & automated online booking built for local business owners.",
+        modalTitle: "Book a Demo Appointment",
+        modalSrvLabel: "Select Service",
+        modalDateLabel: "Preferred Date",
+        modalSlotLabel: "Available Time Slot",
+        modalClientLabel: "Your Name",
+        modalConfirm: "Confirm Instant Booking"
+      },
+      fr: {
+        pageTitle: "GrowthFlow | Sites Web & Réservation Automatisée pour Entreprises Locales",
+        navFeatures: "Ce Que Vous Obtenez",
+        navWork: "Réalisations",
+        navPreview: "Aperçu en Direct",
+        navPricing: "Tarifs",
+        navCta: "Réserver un Appel",
+        heroBadge: "✦ Au service de Montréal & des entreprises locales · Zéro jargon tech",
+        heroTitle1: "Votre entreprise en ligne,",
+        heroTitle2: "prenant des rendez-vous pendant que vous travaillez.",
+        heroSub: "Nous concevons des sites bilingues percutants avec prise de rendez-vous automatisée, menus de services clairs, Google Maps et réseaux sociaux—pour restaurants, barbiers, cliniques et commerces locaux.",
+        heroBtnPrimary: "Planifier un appel",
+        heroBtnSecondary: "Tester un site client",
+        stat1: "Délai moyen de lancement",
+        stat2: "Réservation client automatisée",
+        stat3: "Versions bilingues prêtes",
+        stat4: "Expérience technique requise",
+        featEyebrow: "Ce Que Nous Créons Pour Vous",
+        featTitle: "Chaque détail que vos clients cherchent avant de réserver.",
+        featSub: "La plupart des commerces locaux perdent des clients parce que leurs prix sont cachés ou que réserver demande trois appels. Nous remplaçons cette friction par une vitrine claire.",
+        f1Title: "Nom, Photos & Menu des Services",
+        f1Desc: "Nous mettons en valeur vos vraies photos, descriptions de services, durées et tarifs transparents dès la première visite.",
+        f2Title: "Prise de Rendez-Vous en Un Clic",
+        f2Desc: "Un bouton Réserver permet aux clients de choisir un service, un créneau disponible et de recevoir une confirmation instantanée.",
+        f3Title: "Adresse, Google Maps & Réseaux Sociaux",
+        f3Desc: "Vos clients obtiennent l'itinéraire Google Maps en un clic ainsi que l'accès direct à vos pages Instagram et TikTok.",
+        f4Title: "Français & Anglais Inclus",
+        f4Desc: "Servez facilement votre clientèle francophone et anglophone avec des textes, menus et confirmations parfaitement traduits.",
+        workEyebrow: "Galerie de Réalisations",
+        workTitle: "De vraies entreprises montréalaises qui se démarquent.",
+        workSub: "Cliquez sur une entreprise montréalaise ci-dessous pour charger sa vitrine interactive et tester la réservation en direct.",
+        servicesConfigured: "Services configurés",
+        currentlyPreviewed: "✓ Aperçu actif",
+        previewLiveBtn: "Tester ce site en direct",
+        prevEyebrow: "Constructeur d'Aperçu Interactif",
+        prevTitle: "Testez à quoi ressembleront votre site et votre réservation.",
+        prevSub: "Basculez entre nos modèles montréalais réels ou entrez le nom, l'adresse et les réseaux de votre entreprise. Tout se met à jour en direct.",
+        ctrlTitle: "Personnaliser cet aperçu",
+        ctrlReset: "Réinitialiser",
+        ctrlLoadLabel: "Charger un modèle montréalais réel",
+        ctrlName: "Nom de l'entreprise",
+        ctrlAddr: "Adresse civique (pour Google Maps)",
+        ctrlPhone: "Numéro de téléphone",
+        ctrlIg: "Compte Instagram",
+        ctrlTk: "Compte TikTok",
+        liveBadge: "● APERÇU EN DIRECT",
+        mockBookBtn: "Prendre rendez-vous",
+        mockLocLabel: "Adresse & Horaires",
+        mockMapCta: "Ouvrir dans Google Maps →",
+        mockSocialLabel: "Réseaux & Contact",
+        mockSrvHeading: "Services & Tarifs",
+        mockNoBookings: "Aucun rendez-vous test encore. Cliquez sur « Prendre rendez-vous » ci-dessus pour essayer.",
+        priceEyebrow: "Tarifs Agence",
+        priceTitle: "Des tarifs simples et transparents pour propriétaires.",
+        priceSub: "Chaque forfait inclut les versions française et anglaise de série, ainsi que l'hébergement et l'entretien mensuel.",
+        p1Title: "Site Vitrine Essentiel",
+        p1Sub: "Installation unique · + 25 $/mois entretien & hébergement",
+        p1Desc: "Un site bilingue complet en français et anglais pour inspirer confiance et convertir les visiteurs locaux en clients.",
+        p1B1: "Versions bilingues français et anglais incluses de série",
+        p1B2: "Site personnalisé avec nom, photos, services, tarifs et horaires",
+        p1B3: "Adresse avec liens directs vers Google Maps, Instagram et TikTok",
+        p1B4: "Design mobile plus hébergement, mises à jour et support mensuel",
+        p1Btn: "Choisir ce forfait",
+        p2Badge: "★ Le Plus Populaire",
+        p2Title: "Pro Réservation & Automatisation",
+        p2Sub: "Installation unique · + 50 $/mois entretien & hébergement",
+        p2Desc: "Site bilingue complet plus système automatisé de prise de rendez-vous en ligne 24/7.",
+        p2B1: "Tout le forfait Essentiel (versions bilingues français & anglais incluses)",
+        p2B2: "Bouton de réservation automatisée avec calendrier de créneaux en direct",
+        p2B3: "Galerie de réalisations et confirmations instantanées par courriel/SMS",
+        p2B4: "Hébergement complet, support prioritaire et accompagnement simple",
+        p2Btn: "Choisir ce forfait",
+        setupEyebrow: "Démarrer Votre Projet",
+        setupTitle: "Parlez-nous de votre entreprise. On s'occupe du reste.",
+        setupSub: "Laissez vos coordonnées ci-dessous et nous préparerons une maquette personnalisée—aucune compétence technique requise.",
+        fBiz: "Nom de l'entreprise",
+        fName: "Votre nom",
+        fEmail: "Adresse courriel",
+        fPhone: "Numéro de téléphone",
+        fType: "Type d'entreprise",
+        fLang: "Langue du site souhaitée",
+        optBi: "Bilingue (Français + Anglais)",
+        optEn: "Anglais seulement",
+        optFr: "Français seulement",
+        fPkg: "Forfait sélectionné",
+        fNotes: "Que souhaitez-vous sur votre site ?",
+        fSubmit: "Demander ma maquette",
+        fSuccess: "✦ Demande reçue ! Nous vous enverrons votre maquette personnalisée GrowthFlow sous 24 heures.",
+        footerTag: "Sites web et réservation automatisée conçus pour les entreprises locales.",
+        modalTitle: "Réserver un rendez-vous démo",
+        modalSrvLabel: "Choisir un service",
+        modalDateLabel: "Date souhaitée",
+        modalSlotLabel: "Créneau disponible",
+        modalClientLabel: "Votre nom",
+        modalConfirm: "Confirmer la réservation"
+      }
+    };
+
+    let lang = 'en';
+    let currentBizIndex = 0;
+    let demoBookings = [];
+    let selectedSlot = '10:00 AM';
+
+    const inpBizName = document.getElementById('inpBizName');
+    const inpAddress = document.getElementById('inpAddress');
+    const inpPhone = document.getElementById('inpPhone');
+    const inpIg = document.getElementById('inpIg');
+    const inpTk = document.getElementById('inpTk');
+
+    function setLang(newLang) {
+      lang = newLang;
+      document.documentElement.lang = lang;
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnFr').classList.toggle('active', lang === 'fr');
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+
+      renderCases();
+      renderTemplateButtons();
+      renderMockup();
+    }
+
+    function renderCases() {
+      const dict = i18n[lang];
+      const grid = document.getElementById('casesGrid');
+      grid.innerHTML = realMontrealBusinesses.map((biz, idx) => {
+        const active = idx === currentBizIndex;
+        const cat = lang === 'fr' ? biz.categoryFr : biz.categoryEn;
+        const metric = lang === 'fr' ? biz.metricFr : biz.metricEn;
+        const summary = lang === 'fr' ? biz.summaryFr : biz.summaryEn;
+        const alt = lang === 'fr' ? biz.imgAltFr : biz.imgAltEn;
+        return `
+          <div class="case-card ${active ? 'active-case' : ''}">
+            <div class="case-img-wrap">
+              <img src="${biz.image}" alt="${alt}" loading="lazy" />
+            </div>
+            <div class="case-body">
+              <div class="case-meta">📍 ${cat}</div>
+              <h3>${biz.name}</h3>
+              <div class="impact-pill">${metric}</div>
+              <p class="case-desc">${summary}</p>
+              <div class="case-services-label">${dict.servicesConfigured}</div>
+              <ul class="case-service-list">
+                ${biz.services.slice(0, 2).map(s => `
+                  <li>
+                    <span>${lang === 'fr' ? s.nameFr : s.nameEn}</span>
+                    <span>${s.price}</span>
+                  </li>
+                `).join('')}
+              </ul>
+              <a href="#preview" class="btn ${active ? 'btn-gold' : 'btn-dark'}" onclick="loadTemplate(${idx})">
+                ${active ? dict.currentlyPreviewed : dict.previewLiveBtn}
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTemplateButtons() {
+      const wrap = document.getElementById('templateSwitcher');
+      wrap.innerHTML = realMontrealBusinesses.map((biz, idx) => `
+        <button type="button" class="tpl-btn ${idx === currentBizIndex ? 'active' : ''}" onclick="loadTemplate(${idx})">
+          <strong>${biz.name}</strong>
+          <small>${lang === 'fr' ? biz.categoryFr : biz.categoryEn}</small>
+        </button>
+      `).join('');
+    }
+
+    function loadTemplate(idx) {
+      currentBizIndex = idx;
+      const biz = realMontrealBusinesses[idx];
+      inpBizName.value = biz.name;
+      inpAddress.value = biz.address;
+      inpPhone.value = biz.phone;
+      inpIg.value = biz.ig;
+      inpTk.value = biz.tk;
+      demoBookings = [];
+      renderCases();
+      renderTemplateButtons();
+      renderMockup();
+    }
+
+    function resetCurrentTemplate() {
+      loadTemplate(currentBizIndex);
+    }
+
+    function slugify(str) {
+      return (str || 'business')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '');
+    }
+
+    function renderMockup() {
+      const biz = realMontrealBusinesses[currentBizIndex];
+      const dict = i1

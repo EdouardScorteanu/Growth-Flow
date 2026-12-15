@@ -1,0 +1,8 @@
+{
+  "name": "GrowthFlow",
+  "description": "GrowthFlow creates modern, bilingual English-French websites for local businesses, featuring automated appointment booking, interactive service menus, transparent pricing, Google Maps integration, social media links, and mobile-friendly designs to help businesses attract customers and grow online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
