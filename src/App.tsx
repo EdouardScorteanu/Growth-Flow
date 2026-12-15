@@ -746,7 +746,7 @@ export default function App() {
               className="inline-flex items-center mb-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
             >
               <img
-                src="/assets/aistudio/image_b91fcfda.png"
+                src="./assets/aistudio/image_b91fcfda.png"
                 alt="GrowthFlow"
                 className="h-10 sm:h-11 w-auto object-contain mix-blend-lighten select-none"
               />

@@ -28,7 +28,7 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
           className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
         >
           <img
-            src="/assets/aistudio/image_b91fcfda.png"
+            src="./assets/aistudio/image_b91fcfda.png"
             alt="GrowthFlow"
             className="h-11 sm:h-12 w-auto object-contain mix-blend-lighten select-none"
           />
