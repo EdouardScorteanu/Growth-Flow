@@ -135,9 +135,13 @@ export default function App() {
     setSubmittedSummary({ subject, body });
     setCopiedReferral(false);
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 6000);
+
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -146,6 +150,7 @@ export default function App() {
           _subject: subject,
           _replyto: leadEmail.trim(),
           _template: 'table',
+          _captcha: 'false',
           'Business Name': leadBiz.trim(),
           'Contact Name': leadName.trim(),
           Email: leadEmail.trim(),
@@ -166,6 +171,7 @@ export default function App() {
     } catch {
       setSetupDeliveryMode('fallback');
     } finally {
+      window.clearTimeout(timeoutId);
       setIsSubmittingSetup(false);
       setSetupSubmitted(true);
     }
@@ -726,7 +732,7 @@ export default function App() {
                       value={leadReferral}
                       onChange={(e) => setLeadReferral(e.target.value)}
                       placeholder={t.fReferralPlaceholder}
-                      className="w-full bg-[#0B0C10] border border-white/15 text-[#F8FAFC] px-3.5 py-2.5 rounded-lg text-sm font-mono-tabular uppercase focus:outline-none focus:border-[#F5C542]"
+                      className="w-full bg-[#0B0C10] border border-white/15 text-[#F8FAFC] px-3.5 py-2.5 rounded-lg text-sm font-mono-tabular uppercase placeholder:normal-case placeholder:font-sans focus:outline-none focus:border-[#F5C542]"
                     />
                   </div>
                 </div>
